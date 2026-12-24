@@ -2,9 +2,12 @@
   display: flex;
   gap: 10px;
   align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 
   &__avatar {
-    background-color: #87d068;
+    background-color: var(--accent-color);
   }
 
   &__user-info {
@@ -14,7 +17,7 @@
   }
 
   &__dropdown-icon {
-    color: black;
+    color: var(--text-secondary);
     transform: rotate(0);
     transition: 0.3s;
   }
@@ -24,6 +27,15 @@
   }
 
   &__dropdown-icon--white {
-    color: white;
+    color: var(--text-secondary);
+  }
+
+  @media (width <= 768px) {
+    gap: 0;
+
+    &__user-info,
+    &__dropdown-icon {
+      display: none;
+    }
   }
 }

@@ -1,8 +1,9 @@
-import { Button, Typography } from 'antd';
+import { Alert, Button, Typography } from 'antd';
 import classNames from 'classnames/bind';
 import { useState } from 'react';
 
 import { clientsApi } from '@/entities/clients';
+import { Role, useUser } from '@/entities/user';
 import { ClientsCards } from '@/features/clients/clients-cards';
 import { ClientsTable } from '@/features/clients/clients-table';
 import { CreateClientModal } from '@/features/clients/create-client-modal';
@@ -19,7 +20,8 @@ export const Clients = () => {
   const [isModalEditVisible, setModalEditVisible] = useState(false);
   const [clientId, setClientId] = useState<number | null>(null);
   const { isMobile } = useDeviceDetect();
-  const { data, isLoading } = clientsApi.useGetClientsQuery();
+  const { user } = useUser();
+  const { data, isLoading, isError, refetch } = clientsApi.useGetClientsQuery();
 
   const handleOpenCreateClient = () => {
     setModalCreateVisible(true);
@@ -42,17 +44,27 @@ export const Clients = () => {
   return (
     <div className={cn(BLOCK_NAME)}>
       <div className={cn(`${BLOCK_NAME}__header`)}>
-        <Typography.Title className={cn(`${BLOCK_NAME}__title`)} level={2}>
-          Клиенты
-        </Typography.Title>
+        <div>
+          <Typography.Text type="secondary">База контактов</Typography.Text>
+          <Typography.Title className={cn(`${BLOCK_NAME}__title`)} level={1}>
+            {user?.role === Role.Doctor ? 'Пациенты' : 'Клиенты'}
+          </Typography.Title>
+        </div>
         <div className={cn(`${BLOCK_NAME}__actions`)}>
           <Button type="primary" onClick={handleOpenCreateClient}>
-            Создать клиента
+            {user?.role === Role.Doctor ? 'Добавить пациента' : 'Создать клиента'}
           </Button>
         </div>
       </div>
       <div className={cn(`${BLOCK_NAME}__content`)}>
-        {isMobile ? (
+        {isError ? (
+          <Alert
+            type="error"
+            showIcon
+            message="Не удалось загрузить список"
+            action={<Button onClick={() => refetch()}>Повторить</Button>}
+          />
+        ) : isMobile ? (
           <ClientsCards data={data} isLoading={isLoading} onEditClient={handleOpenEditClient} />
         ) : (
           <ClientsTable data={data} isLoading={isLoading} onEditClient={handleOpenEditClient} />

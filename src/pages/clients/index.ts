@@ -1,1 +1,2 @@
-export { Clients } from './ui';
+export { ClientEditorPage } from './editor-page';
+export { Clients } from './redesign';

@@ -1,12 +1,6 @@
 export enum Role {
   Teacher = 'teacher',
   Doctor = 'doctor',
-  Client = 'client',
-}
-
-export enum Gender {
-  Male = 'male',
-  Female = 'female',
 }
 
 export type TUser = {
@@ -15,11 +9,11 @@ export type TUser = {
   name: string;
   username: string;
   email: string;
-  phone: string;
-  birthDate: any;
-  gender: Gender;
   role: Role;
-  password: string;
+  avatarUrl?: string | null;
+  theme?: 'light' | 'dark';
+  createdAt?: string;
+  updatedAt?: string;
 };
 
 export type TAuthParams = {
@@ -29,7 +23,19 @@ export type TAuthParams = {
 
 export type TAuthResponse = {
   access_token: string;
-  user: Omit<TUser, 'password'>;
+  user: TUser;
 };
 
-export type TUserParams = Omit<TUser, 'id'>;
+export type TCreateUserParams = Pick<TUser, 'surname' | 'name' | 'email' | 'username' | 'role'> & {
+  password: string;
+};
+
+export type TUpdateProfileParams = Pick<TUser, 'name' | 'surname'> & {
+  avatarUrl?: string | null;
+  theme?: 'light' | 'dark';
+};
+
+export type TUpdatePasswordParams = {
+  currentPassword: string;
+  newPassword: string;
+};

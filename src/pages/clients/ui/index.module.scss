@@ -10,7 +10,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 16px;
+    margin-bottom: 22px;
     box-sizing: border-box;
     flex-shrink: 0;
   }
@@ -31,5 +31,13 @@
   &__title {
     flex-shrink: 0;
     margin-bottom: 0 !important;
+    font-size: clamp(30px, 4vw, 42px) !important;
+    letter-spacing: -0.04em;
+  }
+
+  @media (width <= 768px) {
+    &__header {
+      align-items: flex-end;
+    }
   }
 }

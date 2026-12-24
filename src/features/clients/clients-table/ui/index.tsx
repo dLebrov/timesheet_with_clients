@@ -37,7 +37,7 @@ export const ClientsTable = memo(function ClientsTable({
         columns={columns}
         rowKey="id"
         scroll={{
-          y: 'calc(100vh - 285px)',
+          y: 'calc(var(--app-height) - 285px)',
           x: 'max-content',
         }}
         pagination={{

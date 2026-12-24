@@ -1,0 +1,134 @@
+.RecordsView {
+  display: grid;
+  gap: 16px;
+}
+
+.RecordsView__mobile-head,
+.RecordsView__mobile-segments,
+.RecordsView__cards {
+  display: none;
+}
+
+.RecordsView__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.RecordsView__head h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.RecordsView__head p {
+  margin: 3px 0 0;
+  color: var(--text-secondary);
+}
+
+.RecordsView__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.RecordsView__stats > div {
+  padding: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 13px;
+  background: var(--surface-bg);
+}
+
+.RecordsView__filters {
+  display: grid;
+  grid-template-columns: minmax(210px, 1.3fr) repeat(4, minmax(130px, 0.7fr));
+  gap: 8px;
+}
+
+.RecordsView__table {
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 13px;
+  background: var(--surface-bg);
+}
+
+@media (width <= 768px) {
+  .RecordsView__head,
+  .RecordsView__stats,
+  .RecordsView__table {
+    display: none;
+  }
+
+  .RecordsView__mobile-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 58px;
+    margin: 0 -16px;
+    padding: 7px 16px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--surface-bg);
+  }
+
+  .RecordsView__mobile-head h1 {
+    margin: 0;
+    font-size: 22px;
+  }
+
+  .RecordsView__mobile-segments {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 3px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--surface-bg);
+  }
+
+  .RecordsView__mobile-segments button {
+    min-height: 38px;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    background: transparent;
+  }
+
+  .RecordsView__segment--active {
+    color: var(--accent-color) !important;
+    background: var(--accent-soft) !important;
+  }
+
+  .RecordsView__filters {
+    display: block;
+  }
+
+  .RecordsView__filters > :not(:first-child) {
+    display: none;
+  }
+
+  .RecordsView__cards {
+    display: grid;
+    gap: 8px;
+  }
+
+  .RecordsView__cards > button {
+    display: grid;
+    gap: 4px;
+    padding: 13px;
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--accent-color);
+    border-radius: 11px;
+    color: var(--text-primary);
+    text-align: left;
+    background: var(--surface-bg);
+  }
+
+  .RecordsView__cards time,
+  .RecordsView__cards span {
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+
+  .RecordsView__cards footer {
+    display: flex;
+    gap: 5px;
+    margin-top: 5px;
+  }
+}

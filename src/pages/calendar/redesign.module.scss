@@ -1,0 +1,438 @@
+.CalendarView {
+  display: grid;
+  gap: 16px;
+  color: var(--text-primary);
+}
+
+.CalendarView__mobile-head {
+  display: none;
+}
+
+.CalendarView__mobile-mode {
+  display: none;
+}
+
+.CalendarView__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.CalendarView__head h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.CalendarView__heading-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.CalendarView__controls,
+.CalendarView__filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.CalendarView__controls strong {
+  min-width: 145px;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.CalendarView__controls {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.CalendarView__view-switch :global(.ant-segmented-item-label) {
+  min-width: 72px;
+}
+
+.CalendarView__filters {
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--surface-bg);
+}
+
+.CalendarView__filters :global(.ant-select) {
+  min-width: 170px;
+}
+
+.CalendarView__filters label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.CalendarView__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 14px;
+}
+
+.CalendarView__calendar,
+.CalendarView__detail {
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 13px;
+  background: var(--surface-bg);
+}
+
+.CalendarView__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.CalendarView__weekdays span {
+  padding: 9px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.CalendarView__month {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.CalendarView__day {
+  display: flex;
+  min-height: 112px;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  border-right: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+  text-align: left;
+  background: transparent;
+}
+
+.CalendarView__day--outside {
+  opacity: 0.38;
+}
+
+.CalendarView__day--selected {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 2px var(--accent-color);
+}
+
+.CalendarView__day > span {
+  overflow: hidden;
+  padding: 3px 5px;
+  border-radius: 5px;
+  color: var(--accent-color);
+  font-size: 10px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: var(--accent-soft);
+}
+
+.CalendarView__week {
+  display: grid;
+  min-height: 620px;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.CalendarView__week-day {
+  min-width: 0;
+  padding: 7px;
+  border-right: 1px solid var(--border-color);
+}
+
+.CalendarView__week-day > button:first-child {
+  display: grid;
+  width: 100%;
+  place-items: center;
+  padding: 7px;
+  color: var(--text-secondary);
+  background: transparent;
+}
+
+.CalendarView__week-day > button strong {
+  color: var(--text-primary);
+  font-size: 18px;
+}
+
+.CalendarView__week-day--selected {
+  background: var(--accent-soft);
+}
+
+.CalendarView__slot {
+  display: grid;
+  width: 100%;
+  gap: 2px;
+  margin-top: 7px;
+  padding: 8px;
+  border-left: 3px solid var(--accent-color);
+  border-radius: 7px;
+  color: var(--text-primary);
+  text-align: left;
+  background: var(--surface-hover);
+}
+
+.CalendarView__slot span {
+  overflow: hidden;
+  font-size: 10px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.CalendarView__detail {
+  align-self: start;
+  padding: 18px;
+}
+
+.CalendarView__detail > p {
+  margin: 0;
+  color: var(--text-secondary);
+  text-transform: capitalize;
+}
+
+.CalendarView__detail h2 {
+  margin: 4px 0 14px;
+  font-size: 18px;
+}
+
+.CalendarView__agenda {
+  display: grid;
+  gap: 8px;
+}
+
+.CalendarView__event {
+  display: grid;
+  width: 100%;
+  gap: 4px;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent-color);
+  border-radius: 10px;
+  color: var(--text-primary);
+  background: var(--surface-bg);
+}
+
+.CalendarView__event-main {
+  display: grid;
+  width: 100%;
+  gap: 4px;
+  padding: 11px;
+  color: var(--text-primary);
+  text-align: left;
+  background: transparent;
+}
+
+.CalendarView__event-main span,
+.CalendarView__event-main small {
+  color: var(--text-secondary);
+}
+
+.CalendarView__event-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 11px 11px;
+}
+
+.CalendarView__event-action {
+  flex: 1 1 auto;
+}
+
+.CalendarView__unpaid {
+  color: #b54708 !important;
+}
+
+.CalendarView__filter-sheet-body {
+  display: grid;
+  gap: 12px;
+}
+
+.CalendarView__filter-sheet-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  padding-top: 6px;
+}
+
+.CalendarView__filter-sheet-actions :global(.ant-btn) {
+  min-height: 48px;
+}
+
+.CalendarView__filter-sheet :global(.ant-drawer-extra .ant-btn) {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.CalendarView__filter-sheet :global(.ant-drawer-content) {
+  max-height: min(78dvh, 640px);
+  overflow: hidden;
+  border-radius: 18px 18px 0 0 !important;
+}
+
+.CalendarView__filter-sheet :global(.ant-drawer-body) {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (width <= 768px) {
+  .CalendarView {
+    gap: 14px;
+  }
+
+  .CalendarView__mobile-head {
+    display: grid;
+    min-height: 58px;
+    grid-template-columns: 44px minmax(0, 1fr) 44px 44px;
+    align-items: center;
+    margin: 0 -16px;
+    padding: 7px 11px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--surface-bg);
+  }
+
+  .CalendarView__mobile-head strong {
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    text-transform: capitalize;
+    white-space: nowrap;
+  }
+
+  .CalendarView__mobile-head > :global(.ant-btn) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .CalendarView__mobile-filter {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .CalendarView__mobile-mode {
+    display: block;
+  }
+
+  .CalendarView__mobile-mode
+    .CalendarView__view-switch
+    :global(.ant-segmented-item-label) {
+    display: grid;
+    min-width: 0;
+    min-height: 44px;
+    place-items: center;
+  }
+
+  .CalendarView__head,
+  .CalendarView__filters {
+    display: none;
+  }
+
+  .CalendarView__layout {
+    display: block;
+  }
+
+  .CalendarView__calendar {
+    padding: 11px;
+    border-radius: 12px;
+  }
+
+  .CalendarView__detail {
+    padding: 0;
+    border: 0;
+    margin-top: 15px;
+    background: transparent;
+  }
+
+  .CalendarView__week {
+    min-height: 0;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+
+  .CalendarView__week-day {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .CalendarView__week-day > button:first-child {
+    min-height: 52px;
+    padding: 3px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    font-size: 9px;
+    background: var(--surface-bg);
+  }
+
+  .CalendarView__week-day--selected > button:first-child {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    background: var(--accent-soft);
+  }
+
+  .CalendarView__slot {
+    display: none;
+  }
+
+  .CalendarView__weekdays span {
+    padding: 3px;
+    font-size: 9px;
+  }
+
+  .CalendarView__month {
+    gap: 2px;
+  }
+
+  .CalendarView__day {
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    border: 0;
+    border-radius: 9px;
+  }
+
+  .CalendarView__day > span {
+    display: none;
+  }
+
+  .CalendarView__day--selected {
+    color: #fff;
+    background: var(--accent-color);
+    box-shadow: none;
+  }
+}
+
+@media (width <= 360px) {
+  .CalendarView {
+    min-width: 0;
+    gap: 10px;
+  }
+
+  .CalendarView__mobile-head {
+    padding-inline: 4px;
+  }
+
+  .CalendarView__mobile-mode,
+  .CalendarView__calendar {
+    margin-inline: -16px;
+    border-radius: 0;
+  }
+
+  .CalendarView__mobile-mode {
+    padding-inline: 8px;
+  }
+
+  .CalendarView__calendar {
+    min-width: 0;
+    padding-inline: 8px;
+  }
+}

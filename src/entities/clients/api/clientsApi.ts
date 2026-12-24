@@ -46,6 +46,13 @@ export const clientsApi = createApi({
       }),
       invalidatesTags: ['clients', 'client'],
     }),
+    deleteClient: build.mutation<TClientResponse, number>({
+      query: (id) => ({
+        url: `${ENDPOINT_URL}/clients/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['clients', 'client'],
+    }),
     createClientSubject: build.mutation<void, TCreateClientSubjectParams>({
       query: (body) => ({
         url: `${ENDPOINT_URL}/client_subjects`,

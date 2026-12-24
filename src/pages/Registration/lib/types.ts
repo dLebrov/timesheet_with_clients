@@ -1,6 +1,5 @@
-import { TUser } from '@/entities/user';
+import { TCreateUserParams } from '@/entities/user';
 
-export type TRegistrationForm = Omit<TUser, 'id'> & {
-  prefix: string;
+export type TRegistrationForm = TCreateUserParams & {
   confirm: string;
 };

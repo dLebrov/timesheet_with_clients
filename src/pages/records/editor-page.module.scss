@@ -1,0 +1,369 @@
+.RecordEditorPage {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 25px;
+  color: var(--text-primary);
+}
+
+.RecordEditorPage__mobile-head {
+  display: none;
+}
+
+.RecordEditorPage__head small,
+.RecordEditorPage__head p,
+.RecordEditorPage__summary p,
+.RecordEditorPage__summary small {
+  color: var(--text-secondary);
+}
+
+.RecordEditorPage__head h1 {
+  margin: 4px 0;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.RecordEditorPage__head p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.RecordEditorPage__modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  width: 380px;
+  margin: 18px 0;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--surface-hover);
+}
+
+.RecordEditorPage--doctor .RecordEditorPage__modes {
+  width: 430px;
+}
+
+.RecordEditorPage__modes button,
+.RecordEditorPage__days button {
+  min-height: 40px;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background: var(--surface-bg);
+  color: var(--text-primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.RecordEditorPage__modes button {
+  border: 0;
+  background: transparent;
+}
+
+.RecordEditorPage__modes .RecordEditorPage__mode--active {
+  background: var(--surface-bg);
+  color: var(--accent-color);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+}
+
+.RecordEditorPage__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.65fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.RecordEditorPage__form,
+.RecordEditorPage__summary {
+  display: grid;
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 13px;
+  background: var(--surface-bg);
+}
+
+.RecordEditorPage__form section {
+  display: grid;
+  gap: 13px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.RecordEditorPage__form h2,
+.RecordEditorPage__summary h3,
+.RecordEditorPage__summary p {
+  margin: 0;
+}
+
+.RecordEditorPage__form h2 {
+  font-size: 15px;
+}
+
+.RecordEditorPage__form :global(.ant-form-item) {
+  margin-bottom: 0;
+}
+
+.RecordEditorPage__form :global(.ant-picker),
+.RecordEditorPage__form :global(.ant-input-number) {
+  width: 100%;
+  min-height: 42px;
+}
+
+.RecordEditorPage__form :global(.ant-select-selector),
+.RecordEditorPage__form :global(.ant-input-number-input),
+.RecordEditorPage__form :global(.ant-input),
+.RecordEditorPage__form :global(textarea.ant-input) {
+  min-height: 42px;
+}
+
+.RecordEditorPage__form :global(.ant-select-selection-item),
+.RecordEditorPage__form :global(.ant-select-selection-placeholder) {
+  line-height: 40px !important;
+}
+
+.RecordEditorPage__form :global(.ant-form-item-label > label) {
+  height: auto;
+  font-weight: 700;
+}
+
+.RecordEditorPage__two,
+.RecordEditorPage__three {
+  display: grid;
+  gap: 12px;
+}
+
+.RecordEditorPage__two {
+  grid-template-columns: 1fr 1fr;
+}
+
+.RecordEditorPage__three {
+  grid-template-columns: 1.2fr 1fr 1fr;
+}
+
+.RecordEditorPage__label {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.RecordEditorPage__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.RecordEditorPage__days button {
+  min-width: 0;
+  padding: 7px 3px;
+}
+
+.RecordEditorPage__days .RecordEditorPage__day--active {
+  border-color: var(--accent-color);
+  background: var(--accent-color);
+  color: #fff;
+}
+
+.RecordEditorPage__slots {
+  display: grid;
+  gap: 8px;
+}
+
+.RecordEditorPage__slots > div {
+  display: grid;
+  grid-template-columns: 34px minmax(90px, 1fr) 15px minmax(90px, 1fr) 40px;
+  gap: 7px;
+  align-items: center;
+}
+
+.RecordEditorPage__summary {
+  position: sticky;
+  top: 82px;
+}
+
+.RecordEditorPage__summary strong {
+  color: var(--accent-color);
+  font-size: 24px;
+}
+
+.RecordEditorPage__summary hr {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.RecordEditorPage__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+.RecordEditorPage__scope,
+.RecordEditorPage__delete-dialog {
+  display: grid;
+  gap: 12px;
+}
+
+.RecordEditorPage__scope :global(.ant-radio-wrapper) {
+  min-height: 44px;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+}
+
+.RecordEditorPage__delete-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+@media (width <= 768px) {
+  .RecordEditorPage__delete-modal {
+    top: auto;
+    max-width: 100vw;
+    padding: 0;
+    margin: 0;
+  }
+
+  .RecordEditorPage__delete-modal :global(.ant-modal-content) {
+    border-radius: 18px 18px 0 0 !important;
+    padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .RecordEditorPage {
+    width: 100%;
+    max-width: none;
+    padding: 0 15px calc(92px + env(safe-area-inset-bottom));
+  }
+
+  .RecordEditorPage__mobile-head {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    height: 58px;
+    margin: 0 -15px;
+    padding: 0 8px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--surface-bg);
+    text-align: center;
+  }
+
+  .RecordEditorPage__head {
+    display: none;
+  }
+
+  .RecordEditorPage__modes {
+    width: 100%;
+    margin: 14px 0 17px;
+  }
+
+  .RecordEditorPage--doctor .RecordEditorPage__modes {
+    width: 100%;
+  }
+
+  .RecordEditorPage__modes button {
+    padding: 7px 4px;
+    font-size: 13px;
+  }
+
+  .RecordEditorPage__layout {
+    display: block;
+  }
+
+  .RecordEditorPage__form {
+    gap: 13px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .RecordEditorPage__form section {
+    gap: 13px;
+    padding: 0 0 5px;
+    border: 0;
+  }
+
+  .RecordEditorPage__two {
+    grid-template-columns: 1fr;
+  }
+
+  .RecordEditorPage__three {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .RecordEditorPage__three > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .RecordEditorPage__three > * {
+    min-width: 0;
+  }
+
+  .RecordEditorPage__days {
+    gap: 4px;
+  }
+
+  .RecordEditorPage__days button {
+    min-height: 38px;
+    font-size: 12px;
+  }
+
+  .RecordEditorPage__slots > div {
+    grid-template-columns: 26px minmax(72px, 1fr) 10px minmax(72px, 1fr) 36px;
+    gap: 4px;
+  }
+
+  .RecordEditorPage__summary {
+    position: static;
+    gap: 4px;
+    margin-top: 13px;
+    padding: 12px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--accent-soft);
+  }
+
+  .RecordEditorPage:not(.RecordEditorPage--recurring) .RecordEditorPage__summary {
+    display: none;
+  }
+
+  .RecordEditorPage__summary > :not(strong, p) {
+    display: none;
+  }
+
+  .RecordEditorPage__summary strong {
+    font-size: 16px;
+  }
+
+  .RecordEditorPage--recurring .RecordEditorPage__status {
+    display: none;
+  }
+
+  .RecordEditorPage--recurring:not(.RecordEditorPage--doctor) .RecordEditorPage__payment,
+  .RecordEditorPage--recurring:not(.RecordEditorPage--doctor) .RecordEditorPage__description {
+    display: none;
+  }
+
+  .RecordEditorPage__actions {
+    position: fixed;
+    z-index: 20;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 12px 15px calc(18px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border-color);
+    background: var(--surface-bg);
+  }
+
+  .RecordEditorPage__cancel {
+    display: none;
+  }
+
+  .RecordEditorPage__delete-trigger,
+  .RecordEditorPage__submit {
+    min-height: 48px;
+  }
+
+  .RecordEditorPage__submit {
+    flex: 1;
+  }
+}

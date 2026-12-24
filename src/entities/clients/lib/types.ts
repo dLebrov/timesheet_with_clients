@@ -17,6 +17,7 @@ export type TClientResponse = {
   birthDate: Date | null;
   // только для преподавателя
   group?: string | null;
+  grade?: string | null;
   description: string | null;
   // только для преподавателя
   client_subjects: Array<TClientSubjects>;
@@ -25,18 +26,19 @@ export type TClientResponse = {
 };
 
 export type TCreateClientParams = {
-  surname: string | undefined;
+  surname: string | null | undefined;
   name: string;
-  birthDate: string | undefined;
-  group: string | undefined;
-  description: string | undefined;
+  birthDate: string | null | undefined;
+  group: string | null | undefined;
+  description: string | null | undefined;
+  subjectIds?: number[];
 };
 
 export type TUpdateClientParams = {
   query: {
     id: number;
   };
-  body: TCreateClientParams;
+  body: Partial<TCreateClientParams>;
 };
 
 export type TCreateClientSubjectParams = {

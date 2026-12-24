@@ -38,12 +38,16 @@ export const CreateSubjectModal = ({ isModalVisible, onClose }: TCreateSubjectMo
   return (
     <>
       <Modal
+        className="SubjectEditor"
         open={isModalVisible}
-        title="Создание Предмета"
+        title="Новый предмет"
         onCancel={handleClose}
         footer={null}
         centered
       >
+        <p className={cn(`${BLOCK_NAME}__description`)}>
+          Предмет используется в карточках учеников и услугах.
+        </p>
         <Form<TCreateSubjectForm>
           form={form}
           scrollToFirstError
@@ -52,10 +56,10 @@ export const CreateSubjectModal = ({ isModalVisible, onClose }: TCreateSubjectMo
         >
           <Form.Item
             name="name"
-            label="Название"
+            label="Название предмета"
             rules={[{ required: true, message: 'Обязательное поле' }]}
           >
-            <Input placeholder="Введите название" />
+            <Input placeholder="Например, Математика" />
           </Form.Item>
 
           <div className={cn(`${BLOCK_NAME}__buttons`)}>
@@ -66,7 +70,7 @@ export const CreateSubjectModal = ({ isModalVisible, onClose }: TCreateSubjectMo
             </Form.Item>
             <Form.Item noStyle>
               <Button type="primary" htmlType="submit" disabled={isLoading} loading={isLoading}>
-                Добавить
+                Добавить предмет
               </Button>
             </Form.Item>
           </div>

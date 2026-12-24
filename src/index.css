@@ -1,54 +1,56 @@
+:root {
+  --app-height: 100vh;
+  --page-bg: #0b0d12;
+  --surface-bg: #131720;
+  --surface-hover: #181d27;
+  --border-color: #272d39;
+  --text-primary: #f4f6fb;
+  --text-secondary: #929aaa;
+  --accent-color: #4c7dff;
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --app-height: 100dvh;
+  }
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  width: 100%;
+  text-size-adjust: 100%;
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Required by Safari. */
+  -webkit-text-size-adjust: 100%;
+}
+
 html,
 body {
   height: 100%;
-  width: 100%;
-  overflow: hidden; /* изменить на hidden */
-  position: fixed;
-  -webkit-overflow-scrolling: touch;
-  touch-action: manipulation;
-  -webkit-touch-callout: none;
-  -webkit-user-select: none;
-  -webkit-text-size-adjust: 100%;
-  -ms-text-size-adjust: 100%;
+  overflow: hidden;
   overscroll-behavior: none;
   -webkit-font-smoothing: antialiased;
+  color: var(--text-primary);
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  background: var(--page-bg);
 }
 
 #root {
-  height: 100vh;
-  width: 100vw;
+  height: var(--app-height);
   overflow: hidden;
-  touch-action: manipulation;
   position: relative;
-  overscroll-behavior: none;
-  -webkit-overflow-scrolling: auto;
-}
-
-/* Специально для Safari iOS */
-@supports (-webkit-touch-callout: none) {
-  body {
-    position: fixed;
-    overflow: hidden;
-    width: 100%;
-    height: 100%;
-    touch-action: manipulation;
-    overscroll-behavior: none;
-  }
-
-  #root {
-    overflow: hidden;
-    touch-action: manipulation;
-    overscroll-behavior: none;
-    -webkit-overflow-scrolling: auto;
-  }
 }
 
 * {
   padding: 0;
   margin: 0;
   border: none;
-  overscroll-behavior: none;
-  -webkit-overflow-scrolling: auto;
 }
 
 *,
@@ -142,6 +144,11 @@ button:active {
   outline: none;
 }
 
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid #1677ff;
+  outline-offset: 2px;
+}
+
 button::-moz-focus-inner {
   padding: 0;
   border: 0;
@@ -153,4 +160,217 @@ label {
 
 legend {
   display: block;
+}
+
+.ant-card {
+  border-color: var(--border-color) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 16px 42px rgb(0 0 0 / 16%);
+}
+
+.ant-card-head {
+  min-height: 54px !important;
+  border-bottom-color: var(--border-color) !important;
+}
+
+.ant-btn {
+  min-height: 40px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.ant-btn-primary {
+  box-shadow: 0 8px 22px rgb(76 125 255 / 24%);
+}
+
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-input-number,
+.ant-picker,
+.ant-select-selector {
+  border-radius: 10px !important;
+}
+
+.ant-modal-content,
+.ant-drawer-content {
+  border: 1px solid var(--border-color);
+  border-radius: 18px !important;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 42%) !important;
+}
+
+.ant-list-item {
+  border-block-end-color: var(--border-color) !important;
+}
+
+.ant-segmented {
+  padding: 4px !important;
+  border: 1px solid var(--border-color);
+  border-radius: 12px !important;
+  background: var(--surface-bg) !important;
+}
+
+.ant-segmented-item-selected {
+  box-shadow: none !important;
+}
+
+.ant-table-wrapper {
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background: var(--surface-bg);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 14%);
+}
+
+.ant-table-thead > tr > th {
+  color: var(--text-secondary) !important;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--surface-hover) !important;
+}
+
+.ant-picker-calendar {
+  padding: 18px;
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  background: var(--surface-bg) !important;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 14%);
+}
+
+.ant-tabs-nav::before {
+  border-color: var(--border-color) !important;
+}
+
+.PageShell {
+  width: 100%;
+}
+
+.PageShell__title {
+  font-size: clamp(30px, 4vw, 42px) !important;
+  letter-spacing: -0.04em;
+}
+
+.RecordCard {
+  transition:
+    border-color 160ms ease,
+    transform 160ms ease !important;
+}
+
+.RecordCard:hover {
+  border-color: rgb(76 125 255 / 55%) !important;
+  transform: translateY(-1px);
+}
+
+.SettingsPage .ant-card,
+.ServicesPage .ant-tabs-content-holder {
+  background: var(--surface-bg);
+}
+
+@media (width <= 768px) {
+  /* Keep touch scrolling while hiding scrollbar chrome, including portals. */
+  * {
+    scrollbar-width: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ant-modal {
+    max-width: calc(100vw - 24px);
+    margin: 12px auto;
+  }
+
+  .ant-modal-content {
+    max-height: calc(var(--app-height) - 24px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (pointer: coarse) {
+  .ant-btn:not(.ant-btn-sm),
+  .ant-input,
+  .ant-picker,
+  .ant-select-single .ant-select-selector,
+  .ant-menu-item {
+    min-height: 44px;
+  }
+}
+
+.RecordEditor .ant-modal-content {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px !important;
+}
+
+.SubjectEditor .ant-modal-content {
+  border-radius: 14px !important;
+}
+
+@media (width <= 768px) {
+  .SubjectEditor {
+    top: 0;
+    width: 100vw !important;
+    max-width: 100vw;
+    height: var(--app-height);
+    padding: 0;
+    margin: 0;
+  }
+
+  .SubjectEditor .ant-modal-content {
+    min-height: var(--app-height);
+    border: 0;
+    border-radius: 0 !important;
+  }
+
+  .AccountPassword {
+    top: 0;
+    width: 100vw !important;
+    max-width: 100vw;
+    height: var(--app-height);
+    padding: 0;
+    margin: 0;
+  }
+
+  .AccountPassword .ant-modal-content {
+    min-height: var(--app-height);
+    border: 0;
+    border-radius: 0 !important;
+  }
+}
+
+.RecordEditor .ant-modal-header {
+  padding: 20px 24px;
+  margin: 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.RecordEditor .ant-modal-body {
+  max-height: min(760px, calc(var(--app-height) - 120px));
+  padding: 22px 24px;
+  overflow-y: auto;
+}
+
+@media (width <= 768px) {
+  .RecordEditor {
+    top: 0;
+    width: 100vw !important;
+    max-width: 100vw;
+    height: var(--app-height);
+    padding: 0;
+    margin: 0;
+  }
+
+  .RecordEditor .ant-modal-content {
+    min-height: var(--app-height);
+    border: 0;
+    border-radius: 0 !important;
+  }
+
+  .RecordEditor .ant-modal-body {
+    max-height: calc(var(--app-height) - 65px);
+    padding: 16px;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
 }

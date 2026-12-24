@@ -1,8 +1,9 @@
-import { Button, Card, message, Spin } from 'antd';
+import { Alert, Button, Card, Empty, message, Space, Spin, Switch, Typography } from 'antd';
 import classNames from 'classnames/bind';
 import { useState } from 'react';
 
 import { serviceApi } from '@/entities/services/api/servicesApi';
+import { TService } from '@/entities/services/lib/types';
 
 import { CreateServiceModal } from '../components/create-service-modal';
 import styles from './index.module.scss';
@@ -12,15 +13,19 @@ const cn = classNames.bind(styles);
 
 export const AddServices = () => {
   const [isOpenAddServices, setIsOpenAddServices] = useState(false);
-  const { data, isLoading } = serviceApi.useGetServicesQuery();
+  const [editingService, setEditingService] = useState<TService | null>(null);
+  const { data, isLoading, isError, refetch } = serviceApi.useGetServicesQuery();
   const [deleteService, { isLoading: isDeleting }] = serviceApi.useDeleteServiceMutation();
+  const [updateService, { isLoading: isUpdating }] = serviceApi.useUpdateServiceMutation();
 
   const handleClickAddServices = () => {
+    setEditingService(null);
     setIsOpenAddServices(true);
   };
 
   const handleCloseAddServices = () => {
     setIsOpenAddServices(false);
+    setEditingService(null);
   };
 
   const handleDeleteServices = async (id: number) => {
@@ -34,32 +39,63 @@ export const AddServices = () => {
   };
 
   if (isLoading) return <Spin size="large" />;
+  if (isError) {
+    return (
+      <Alert
+        type="error"
+        showIcon
+        message="Не удалось загрузить услуги"
+        action={<Button onClick={() => refetch()}>Повторить</Button>}
+      />
+    );
+  }
 
   return (
     <div className={cn(BLOCK_NAME)}>
-      <CreateServiceModal isModalVisible={isOpenAddServices} onClose={handleCloseAddServices} />
+      <CreateServiceModal
+        isModalVisible={isOpenAddServices}
+        onClose={handleCloseAddServices}
+        service={editingService}
+      />
       <div className={cn(`${BLOCK_NAME}__header`)}>
         <Button type="primary" onClick={handleClickAddServices}>
           Добавить Услугу
         </Button>
       </div>
       <div className={cn(`${BLOCK_NAME}__cards-container`)}>
-        {data?.map(({ id, name }) => {
+        {!data?.length && <Empty description="Услуг пока нет" />}
+        {data?.map((service) => {
+          const { id, name, defaultPrice, duration, isActive } = service;
+
           return (
             <Card
               key={id}
               title={name}
               extra={
-                <Button
-                  type="primary"
-                  color="red"
-                  onClick={() => handleDeleteServices(id)}
-                  disabled={isDeleting}
-                >
-                  Удалить
-                </Button>
+                <Space>
+                  <Switch
+                    checked={isActive}
+                    loading={isUpdating}
+                    onChange={(checked) => updateService({ id, body: { isActive: checked } })}
+                  />
+                  <Button
+                    onClick={() => {
+                      setEditingService(service);
+                      setIsOpenAddServices(true);
+                    }}
+                  >
+                    Изменить
+                  </Button>
+                  <Button danger onClick={() => handleDeleteServices(id)} disabled={isDeleting}>
+                    Удалить
+                  </Button>
+                </Space>
               }
-            />
+            >
+              <Typography.Text type="secondary">
+                {duration} мин · {defaultPrice != null ? `${defaultPrice} ₽` : 'цена не указана'}
+              </Typography.Text>
+            </Card>
           );
         })}
       </div>
