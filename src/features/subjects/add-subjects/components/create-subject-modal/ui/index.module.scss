@@ -1,4 +1,9 @@
 .CreateSubjectModal {
+  &__description {
+    margin: 0 0 18px;
+    color: var(--text-secondary);
+  }
+
   &__buttons {
     display: flex;
     align-items: center;

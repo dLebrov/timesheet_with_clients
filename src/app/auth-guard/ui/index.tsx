@@ -2,9 +2,25 @@ import { PropsWithChildren, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { useAppDispatch } from '@/app/store/hooks';
-import { setUser, TUser, useUser } from '@/entities/user';
+import { Role, setUser, TUser, useUser } from '@/entities/user';
 import { useUserTokenCheckAlive } from '@/entities/user/hooks/useUserToken';
 import { EPaths } from '@/shared/lib';
+import { clearStoredSession, getStoredJson, sessionExpired } from '@/shared/lib/session';
+
+const isStoredUser = (value: unknown): value is TUser => {
+  if (!value || typeof value !== 'object') return false;
+
+  const user = value as Record<string, unknown>;
+
+  return (
+    typeof user.id === 'number' &&
+    typeof user.name === 'string' &&
+    typeof user.surname === 'string' &&
+    typeof user.username === 'string' &&
+    typeof user.email === 'string' &&
+    (user.role === Role.Teacher || user.role === Role.Doctor)
+  );
+};
 
 export const AuthGuard = ({ children }: PropsWithChildren) => {
   const navigate = useNavigate();
@@ -15,8 +31,10 @@ export const AuthGuard = ({ children }: PropsWithChildren) => {
   const isAuthPath = pathname === `/${EPaths.Login}` || pathname === `/${EPaths.Registration}`;
 
   useEffect(() => {
-    const userLS = localStorage.getItem('user');
-    const parsedUser: Omit<TUser, 'password'> | null = userLS ? JSON.parse(userLS) : null;
+    const storedUser = getStoredJson<unknown>('user');
+    const parsedUser = isStoredUser(storedUser) ? storedUser : null;
+
+    if (storedUser && !parsedUser) clearStoredSession();
 
     if (parsedUser && !user) {
       dispatch(setUser(parsedUser));
@@ -31,8 +49,8 @@ export const AuthGuard = ({ children }: PropsWithChildren) => {
     const shouldRedirectToLogin = isUserInvalid && !isAuthPath;
 
     if (shouldRedirectToLogin) {
-      localStorage.removeItem('user');
-      dispatch(setUser(null));
+      clearStoredSession();
+      dispatch(sessionExpired());
       navigate(`/${EPaths.Login}`);
     }
   }, [dispatch, isAuthPath, isTokenAlive, navigate, user]);

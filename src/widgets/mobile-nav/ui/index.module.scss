@@ -1,0 +1,105 @@
+.MobileNav {
+  display: none;
+
+  @media (width <= 768px) {
+    position: fixed;
+    z-index: 100;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr 72px 1fr 1fr;
+    align-items: end;
+    min-height: calc(68px + env(safe-area-inset-bottom, 0px));
+    padding: 8px calc(8px + env(safe-area-inset-right, 0px))
+      calc(7px + env(safe-area-inset-bottom, 0px))
+      calc(8px + env(safe-area-inset-left, 0px));
+    border-top: 1px solid var(--border-color);
+    background: rgb(14 17 23 / 94%);
+    box-shadow: 0 -12px 32px rgb(0 0 0 / 28%);
+    /* stylelint-disable-next-line property-no-vendor-prefix -- Safari 14 fallback. */
+    -webkit-backdrop-filter: blur(18px);
+    /* stylelint-disable-next-line declaration-block-no-duplicate-properties -- Safari 14 fallback. */
+    backdrop-filter: blur(18px);
+  }
+
+  &__item,
+  &__create {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  &__item {
+    display: flex;
+    min-width: 0;
+    min-height: 52px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--text-secondary);
+    font-size: 10px;
+    line-height: 1;
+    background: transparent;
+
+    &--active {
+      color: var(--accent-color);
+    }
+  }
+
+  &__icon {
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    font-size: 24px;
+  }
+
+  &__create {
+    display: grid;
+    width: 58px;
+    height: 58px;
+    place-self: start center;
+    place-items: center;
+    margin-top: -22px;
+    border: 5px solid var(--page-bg);
+    border-radius: 50%;
+    color: #fff;
+    font-size: 27px;
+    background: var(--accent-color);
+    box-shadow: 0 10px 28px rgb(76 125 255 / 42%);
+  }
+
+  &__sheet-list {
+    display: grid;
+    gap: 8px;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+
+    button {
+      display: flex;
+      min-height: 52px;
+      align-items: center;
+      gap: 14px;
+      padding: 0 12px;
+      border-radius: 12px;
+      color: var(--text-primary);
+      font-size: 16px;
+      font-weight: 600;
+      text-align: left;
+      background: var(--surface-hover);
+    }
+
+    svg {
+      width: 22px;
+      height: 22px;
+      color: var(--accent-color);
+    }
+  }
+
+  &__logout {
+    color: #ff7875 !important;
+
+    svg {
+      color: currentcolor;
+    }
+  }
+}

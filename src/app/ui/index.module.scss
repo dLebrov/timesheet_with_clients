@@ -1,48 +1,90 @@
 @use '@/shared/styles/media.module.scss' as *;
 
 .App {
+  --page-bg: #0e1117;
+  --surface-bg: #191e28;
+  --surface-hover: #202631;
+  --border-color: #313947;
+  --text-primary: #f2f5f9;
+  --text-secondary: #a6b0bf;
+  --accent-color: #73a0ff;
+  --accent-soft: #1b2b4c;
+
   display: flex;
   flex-direction: column;
-  height: 100dvh;
+  height: var(--app-height);
   width: 100%;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   overflow: hidden;
   position: relative;
   overscroll-behavior: none;
-  -webkit-overflow-scrolling: auto;
-  touch-action: manipulation;
-  background-color: #2981fd;
+  color: var(--text-primary);
+  background: var(--page-bg);
+
+  &__light-theme {
+    --accent-color: #2563eb;
+    --page-bg: #f5f7fa;
+    --surface-bg: #fff;
+    --surface-hover: #f8fafc;
+    --border-color: #e4e7ec;
+    --text-primary: #172033;
+    --text-secondary: #667085;
+    --accent-soft: #eff6ff;
+  }
+
+  &__doctor.App__light-theme {
+    --accent-color: #526b96;
+    --accent-soft: #eef2f8;
+  }
 
   &__header {
     flex: 0 0 auto;
     z-index: 10;
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
     width: 100%;
-    height: 64px;
-    box-sizing: border-box;
-    touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
-    overscroll-behavior: none;
   }
 
   &__content {
+    margin-top: calc(62px + env(safe-area-inset-top, 0px));
     flex: 1 1 auto;
     min-height: 0;
-    padding: 24px;
+    padding: 24px calc(24px + env(safe-area-inset-right, 0px))
+      calc(24px + env(safe-area-inset-bottom, 0px)) calc(24px + env(safe-area-inset-left, 0px));
     box-sizing: border-box;
     width: 100%;
-    overflow: hidden auto;
+    overflow: auto;
     position: relative;
-    overscroll-behavior: none;
-    touch-action: manipulation;
+    overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
 
     @media #{$mobile} {
-      padding: 16px;
-      -webkit-touch-callout: none;
-      user-select: none;
-      touch-action: manipulation;
+      padding: 16px calc(16px + env(safe-area-inset-right, 0px))
+        calc(24px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     }
+
+    @media (width <= 768px) {
+      margin-top: 0;
+      padding-top: calc(12px + env(safe-area-inset-top, 0px));
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    }
+
+    &--auth {
+      margin-top: 0;
+      padding: 0;
+    }
+
+    &--editor {
+      margin-top: 0;
+      padding: 0;
+    }
+  }
+
+  &__content-inner {
+    width: min(100%, 1320px);
+    min-height: 100%;
+    margin: 0 auto;
   }
 }

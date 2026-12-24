@@ -1,11 +1,13 @@
 import { Empty, Skeleton, Table, TablePaginationConfig } from 'antd';
 import { memo, useCallback, useMemo, useState } from 'react';
 
+import { TClientResponse } from '@/entities/clients';
+
 import { clientsTableColumns } from '../lib/clientsTableColumns';
 import { TClient } from '../lib/types';
 
 type TClientsTableProps = {
-  data: TClient[] | undefined;
+  data: TClientResponse[] | undefined;
   isLoading: boolean;
   onEditClient: (id: number) => void;
 };
@@ -35,7 +37,7 @@ export const ClientsTable = memo(function ClientsTable({
         columns={columns}
         rowKey="id"
         scroll={{
-          y: 'calc(100vh - 285px)',
+          y: 'calc(var(--app-height) - 285px)',
           x: 'max-content',
         }}
         pagination={{

@@ -1,9 +1,11 @@
-import { Form, message, Modal } from 'antd';
+import { Drawer, Form, message } from 'antd';
 import dayjs from 'dayjs';
 import { useEffect, useMemo } from 'react';
 
 import { clientsApi, useClientSubject } from '@/entities/clients';
 import { subjectApi } from '@/entities/subjects';
+import { Role, useUser } from '@/entities/user';
+import { useDeviceDetect } from '@/shared/hooks';
 
 import { ClientForm, TClientForm } from '../../client-form';
 
@@ -19,9 +21,15 @@ export const EditClientModal = ({
   clientId,
 }: TEditClientModal) => {
   const [form] = Form.useForm<TClientForm>();
+  const { isMobile } = useDeviceDetect();
+  const { user } = useUser();
+  const isDoctor = user?.role === Role.Doctor;
 
   const { createClientSubjectsRequest, isLoading: isLoadingClientSubject } = useClientSubject();
-  const { data: subjects, isLoading: isLoadingSubjects } = subjectApi.useGetSubjectsQuery();
+  const { data: subjects, isLoading: isLoadingSubjects } = subjectApi.useGetSubjectsQuery(
+    undefined,
+    { skip: isDoctor },
+  );
   const { data: clientData, isLoading: isLoadingClientData } = clientsApi.useGetClientQuery(
     clientId,
     {
@@ -68,7 +76,7 @@ export const EditClientModal = ({
 
     try {
       const birthDateISO = formData.birthDate ? formData.birthDate.toISOString() : undefined;
-      const { subjects: subjectForm, ...otherData } = formData;
+      const { subjects: subjectForm = [], ...otherData } = formData;
 
       const data = { ...otherData, birthDate: birthDateISO };
 
@@ -79,12 +87,12 @@ export const EditClientModal = ({
         body: data,
       }).unwrap();
 
-      const oldClientSubjectsIds = clientData?.client_subjects?.map(({ id }) => id) || [];
-      if (oldClientSubjectsIds.length > 0) {
-        await deleteManyClientSubject({ ids: oldClientSubjectsIds }).unwrap();
-      }
+      if (!isDoctor) {
+        const oldClientSubjectsIds = clientData?.client_subjects?.map(({ id }) => id) || [];
+        if (oldClientSubjectsIds.length) {
+          await deleteManyClientSubject({ ids: oldClientSubjectsIds }).unwrap();
+        }
 
-      if (subjectForm.length > 0) {
         await createClientSubjectsRequest({
           clientId: result?.id,
           subjects: subjectForm,
@@ -92,21 +100,21 @@ export const EditClientModal = ({
       }
 
       handleClose();
-      message.success('Клиент успешно изменен');
+      message.success(isDoctor ? 'Пациент успешно изменён' : 'Клиент успешно изменён');
     } catch (err) {
       console.error('Error editing client:', err);
-      message.error('Не удалось изменить клиента');
+      message.error(isDoctor ? 'Не удалось изменить пациента' : 'Не удалось изменить клиента');
     }
   };
 
   return (
     <>
-      <Modal
+      <Drawer
+        className="ClientEditor"
         open={isModalVisible}
-        title="Редактирование клиента"
-        onCancel={handleClose}
-        footer={null}
-        centered
+        title={isDoctor ? 'Редактирование пациента' : 'Редактирование клиента'}
+        onClose={handleClose}
+        width={isMobile ? '100%' : 760}
       >
         <ClientForm
           form={form}
@@ -117,7 +125,7 @@ export const EditClientModal = ({
           onClose={handleClose}
           actionLabel="Сохранить"
         />
-      </Modal>
+      </Drawer>
     </>
   );
 };

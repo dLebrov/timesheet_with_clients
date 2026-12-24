@@ -1,12 +1,11 @@
 import Cookies from 'js-cookie';
 
+import { getTokenExpiration } from '@/shared/lib/session';
+
 export const useUserTokenCheckAlive = () => {
   const token = Cookies.get('token');
-
-  const tokenPayload = token
-    ? JSON.parse(Buffer.from(token.split('.')[1], 'base64').toString())
-    : null;
-  const isTokenAlive = tokenPayload?.exp * 1000 > Date.now();
+  const tokenExpiration = token ? getTokenExpiration(token) : null;
+  const isTokenAlive = tokenExpiration !== null && tokenExpiration * 1000 > Date.now();
 
   return { token, isTokenAlive };
 };

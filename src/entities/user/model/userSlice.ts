@@ -1,5 +1,7 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
+import { sessionExpired } from '@/shared/lib/session';
+
 import { TAuthResponse } from '../lib/types';
 
 interface UserState {
@@ -21,6 +23,11 @@ export const userSlice = createSlice({
     clearUser: (state) => {
       state.user = null;
     },
+  },
+  extraReducers: (builder) => {
+    builder.addCase(sessionExpired, (state) => {
+      state.user = null;
+    });
   },
 });
 

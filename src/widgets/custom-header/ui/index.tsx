@@ -1,104 +1,65 @@
-import { MenuFoldOutlined, MenuUnfoldOutlined } from '@ant-design/icons';
-import { Button, Drawer, Menu } from 'antd';
+import { Menu, Typography } from 'antd';
 import classNames from 'classnames/bind';
-import { memo, useCallback, useMemo, useState } from 'react';
+import { memo, useCallback, useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { useCustomTheme } from '@/entities/theme/hooks/useCustomTheme';
-import { ThemeType } from '@/entities/theme/lib/types';
-import { useUser } from '@/entities/user';
+import { Role, useUser } from '@/entities/user';
 import { UserMenu } from '@/features/user-menu';
 import { useDeviceDetect } from '@/shared/hooks';
-import { getDrawerStyles } from '@/shared/lib/get-drawer-styles';
 
 import { MENU_ITEMS } from '../lib/constants';
 import { TCustomMenuItem } from '../lib/types';
 import styles from './index.module.scss';
 
-const BLOCK_NAME = 'CustomHeader';
 const cn = classNames.bind(styles);
 
 export const CustomHeader = memo(function CustomHeader() {
-  const [isOpenMenu, setIsOpenMenu] = useState(false);
-
   const navigate = useNavigate();
-  const { theme } = useCustomTheme();
   const { user } = useUser();
-  const location = useLocation();
+  const { pathname } = useLocation();
   const { isMobile } = useDeviceDetect();
 
-  const menuItemTyped = MENU_ITEMS as TCustomMenuItem[];
-
-  const handleClickMenu = useCallback(
-    ({ key }: { key: string }) => {
-      const selectedItem = menuItemTyped.find((item) => item?.key === key);
-
-      if (selectedItem) navigate(selectedItem.path);
-      if (isMobile) setIsOpenMenu(!isOpenMenu);
-    },
-    [isMobile, isOpenMenu, menuItemTyped, navigate],
+  const items = useMemo(
+    () =>
+      (MENU_ITEMS as TCustomMenuItem[]).map((item) => {
+        if (item.path === '/clients' && user?.role === Role.Doctor)
+          return { ...item, label: 'Пациенты' };
+        return item;
+      }),
+    [user?.role],
   );
 
-  const onChangeMenu = useCallback(() => {
-    setIsOpenMenu(!isOpenMenu);
-  }, [isOpenMenu]);
+  const handleMenu = useCallback(
+    ({ key }: { key: string }) => {
+      const item = items.find(({ key: itemKey }) => itemKey === key);
+      if (item) navigate(item.path);
+    },
+    [items, navigate],
+  );
 
-  const selectedKeys = useMemo(() => {
-    const currentKey =
-      menuItemTyped.find((item) => item?.path === location.pathname)?.key || menuItemTyped[0]?.key;
-
-    return currentKey;
-  }, [location.pathname, menuItemTyped]);
-
-  const drawerStyles = useMemo(() => getDrawerStyles(theme), [theme]);
+  const selectedKey =
+    items.find(({ path }) => (path === '/' ? pathname === path : pathname.startsWith(path)))?.key ??
+    items[0]?.key;
 
   return (
-    <div className={cn(BLOCK_NAME)}>
-      <div
-        className={cn(`${BLOCK_NAME}__header-content`, {
-          [`${BLOCK_NAME}__dark-theme`]: theme === ThemeType.DARK,
-        })}
-      >
-        {isMobile ? (
-          <Button type="default" onClick={onChangeMenu}>
-            {isOpenMenu ? <MenuFoldOutlined /> : <MenuUnfoldOutlined />}
-          </Button>
-        ) : (
-          <Menu
-            className={cn(`${BLOCK_NAME}__menu`, {
-              [`${BLOCK_NAME}__menu-mobile`]: isMobile,
-            })}
-            mode="horizontal"
-            selectedKeys={[selectedKeys]}
-            items={MENU_ITEMS}
-            onClick={handleClickMenu}
-            disabled={!user}
-          />
-        )}
-        <div className={cn(`${BLOCK_NAME}__right-container`)}>
-          <UserMenu />
-        </div>
-      </div>
-      <Drawer
-        title="Меню"
-        placement="left"
-        closable
-        onClose={onChangeMenu}
-        open={isOpenMenu}
-        destroyOnHidden
-        styles={drawerStyles}
-      >
+    <header className={cn('CustomHeader')}>
+      <button type="button" className={cn('CustomHeader__brand')} onClick={() => navigate('/')}>
+        <span className={cn('CustomHeader__brand-icon')}>М</span>
+        <Typography.Text className={cn('CustomHeader__brand-text')}>Моё расписание</Typography.Text>
+      </button>
+      {!isMobile && (
         <Menu
-          className={cn(`${BLOCK_NAME}__menu`, `${BLOCK_NAME}__menu-vertical`, {
-            [`${BLOCK_NAME}__menu-mobile`]: isMobile,
-          })}
-          mode="vertical"
-          selectedKeys={[selectedKeys]}
-          items={MENU_ITEMS}
-          onClick={handleClickMenu}
+          className={cn('CustomHeader__menu')}
+          mode="horizontal"
+          selectedKeys={selectedKey ? [String(selectedKey)] : []}
+          items={items}
+          onClick={handleMenu}
           disabled={!user}
         />
-      </Drawer>
-    </div>
+      )}
+      <div className={cn('CustomHeader__profile')}>
+        <UserMenu />
+      </div>
+    </header>
   );
 });

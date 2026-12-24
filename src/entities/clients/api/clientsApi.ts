@@ -5,7 +5,7 @@ import { ENDPOINT_URL } from '@/shared/lib';
 
 import {
   TClientResponse,
-  TCreateClientBody,
+  TCreateClientParams,
   TCreateClientSubjectParams,
   TUpdateClientParams,
 } from '../lib/types';
@@ -30,7 +30,7 @@ export const clientsApi = createApi({
       }),
       providesTags: ['client'],
     }),
-    createClient: build.mutation<TClientResponse, TCreateClientBody>({
+    createClient: build.mutation<TClientResponse, TCreateClientParams>({
       query: (body) => ({
         url: `${ENDPOINT_URL}/clients`,
         method: 'POST',
@@ -43,6 +43,13 @@ export const clientsApi = createApi({
         url: `${ENDPOINT_URL}/clients/${query.id}`,
         method: 'PATCH',
         body,
+      }),
+      invalidatesTags: ['clients', 'client'],
+    }),
+    deleteClient: build.mutation<TClientResponse, number>({
+      query: (id) => ({
+        url: `${ENDPOINT_URL}/clients/${id}`,
+        method: 'DELETE',
       }),
       invalidatesTags: ['clients', 'client'],
     }),
@@ -60,7 +67,6 @@ export const clientsApi = createApi({
         method: 'DELETE',
         body,
       }),
-      invalidatesTags: ['clients', 'client'],
     }),
   }),
 });

@@ -1,52 +1,42 @@
 import { TClientResponse } from '@/entities/clients';
 import { TService } from '@/entities/services';
-import { TSubjectResponse } from '@/entities/subjects';
 
-export enum ERecordStatus {
+export enum RecordStatus {
   Processed = 'processed',
   Canceled = 'canceled',
   Pending = 'pending',
-  Postponed = 'postponed',
 }
 
-export type TRecordResponse = {
+export type TRecord = {
   id: number;
-  userId: number;
-  // users: {};
-  serviceId: number;
-  services: TService;
+  ownerId: number;
   clientId: number;
   clients: TClientResponse;
-  subjectId: number;
-  subjects: TSubjectResponse | null;
-  status: ERecordStatus;
-  isPaid: boolean;
-  description: string;
-  price: number;
-  date: Date;
-  start_time: Date;
-  end_time: Date;
-  createdAt: Date;
-};
-
-export type TCreateRecordBody = {
   serviceId: number;
-  clientId: number;
-  subjectId: number;
-  description: string;
-  start_time: string;
-  end_time: string;
-  date: string;
-  price: number;
-  status: ERecordStatus;
+  services: TService;
+  seriesId?: number | null;
+  recurrenceOriginalStart?: string | null;
+  status: RecordStatus;
   isPaid: boolean;
+  description?: string | null;
+  price?: number | null;
+  startsAt: string;
+  endsAt: string;
+  createdAt: string;
+  updatedAt: string;
 };
 
-export type TUpdateRecordParams = {
-  query: {
-    id: number;
-  };
-  body: TCreateRecordBody;
+export type TCreateRecord = Pick<
+  TRecord,
+  'clientId' | 'serviceId' | 'status' | 'isPaid' | 'startsAt' | 'endsAt'
+> & {
+  description?: string | null;
+  price?: number | null;
+};
+
+export type TUpdateRecord = {
+  id: number;
+  body: Partial<TCreateRecord>;
 };
 
 export type TSearchRecordsQueryParams = {
@@ -54,3 +44,52 @@ export type TSearchRecordsQueryParams = {
   startTime: string;
   endTime: string;
 };
+
+export type TSeriesSlot = {
+  weekday: number;
+  time: string;
+  endTime?: string;
+};
+
+export type TCreateRecordSeries = {
+  clientId: number;
+  serviceId: number;
+  startDate: string;
+  until: string;
+  slots: TSeriesSlot[];
+  duration?: number;
+  price?: number | null;
+  description?: string | null;
+  status?: RecordStatus;
+  isPaid?: boolean;
+};
+
+export type TOccurrencePreview = {
+  startsAt: string;
+  endsAt: string;
+};
+
+export type TRecordSeries = TCreateRecordSeries & {
+  id: number;
+  ownerId: number;
+  timezone: string;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type TSeriesScope = 'all' | 'following';
+
+export type TSeriesMutationResult = TRecordSeries & {
+  affectedCount: number;
+  skippedCount: number;
+};
+
+export type TUpdateRecordSeries = {
+  id: number;
+  body: Partial<TCreateRecordSeries>;
+  scope: TSeriesScope;
+  effectiveFrom?: string;
+};
+
+export type TDeleteRecordSeries = Omit<TUpdateRecordSeries, 'body'>;

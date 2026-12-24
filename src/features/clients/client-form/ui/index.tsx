@@ -1,5 +1,8 @@
 import { Button, DatePicker, Form, FormInstance, Input, Select, SelectProps } from 'antd';
 import classNames from 'classnames/bind';
+import dayjs from 'dayjs';
+
+import { Role, useUser } from '@/entities/user';
 
 import { TClientForm } from '../lib/types';
 import styles from './index.module.scss';
@@ -26,44 +29,72 @@ export const ClientForm = ({
   onClose,
   actionLabel,
 }: TClientFormProps) => {
+  const { user } = useUser();
+  const isTeacher = user?.role === Role.Teacher;
+  const birthDate = Form.useWatch('birthDate', form);
+  const age = birthDate ? dayjs().diff(dayjs(birthDate), 'year') : null;
+
   return (
-    <Form<TClientForm>
-      form={form}
-      scrollToFirstError
-      layout="vertical"
-      onFinish={onSubmitForm}
-      initialValues={{ subjects: [] }}
-    >
-      <Form.Item name="surname" label="Фамилия">
-        <Input placeholder="Введите фамилию" />
-      </Form.Item>
-      <Form.Item name="name" label="Имя" rules={[{ required: true, message: 'Обязательное поле' }]}>
-        <Input placeholder="Введите имя" />
-      </Form.Item>
-      <Form.Item name="birthDate" label="Дата рождения">
-        <DatePicker format="DD.MM.YYYY" />
-      </Form.Item>
-      <Form.Item name="group" label="Группа">
-        <Input placeholder="Введите группу(ОГЭ, ЕГЭ и тд.)" />
-      </Form.Item>
-      <Form.Item
-        name="subjects"
-        label="Предметы"
-        tooltip="Добавить новые предметы можно через меню пользователя"
-      >
-        <Select
-          loading={isLoadingSubjects}
-          disabled={isLoadingSubjects}
-          options={subjectsOptions}
-          showSearch={false}
-          mode="multiple"
-          allowClear
-          placeholder="Выберите предметы"
+    <Form<TClientForm> form={form} scrollToFirstError layout="vertical" onFinish={onSubmitForm}>
+      <section className={cn(`${BLOCK_NAME}__section`)}>
+        <h2>Личные данные</h2>
+        <div className={cn('ClientForm__fields')}>
+          <Form.Item
+            name="name"
+            label="Имя"
+            rules={[{ required: true, message: 'Обязательное поле' }]}
+          >
+            <Input placeholder="Введите имя" />
+          </Form.Item>
+          <Form.Item name="surname" label="Фамилия">
+            <Input placeholder="Введите фамилию" />
+          </Form.Item>
+          <Form.Item name="birthDate" label="Дата рождения">
+            <DatePicker format="DD.MM.YYYY" style={{ width: '100%' }} />
+          </Form.Item>
+          <Form.Item className={cn(`${BLOCK_NAME}__age-field`)} label="Возраст">
+            <Input value={age == null ? '' : `${age} лет`} disabled />
+          </Form.Item>
+          {age != null && <p className={cn(`${BLOCK_NAME}__age-note`)}>Возраст: {age} лет</p>}
+        </div>
+      </section>
+      {isTeacher && (
+        <section className={cn(`${BLOCK_NAME}__section`)}>
+          <h2>Обучение</h2>
+          <Form.Item name="group" label="Класс / группа">
+            <Input placeholder="Например, 9 класс или группа ЕГЭ" />
+          </Form.Item>
+          <Form.Item
+            name="subjects"
+            label="Предметы"
+            tooltip="Новые предметы добавляются в разделе «Услуги и предметы»"
+          >
+            <Select
+              loading={isLoadingSubjects}
+              disabled={isLoadingSubjects}
+              options={subjectsOptions}
+              showSearch
+              optionFilterProp="label"
+              mode="multiple"
+              allowClear
+              placeholder="Выберите предметы"
+            />
+          </Form.Item>
+        </section>
+      )}
+      <Form.Item name="description" label="Описание">
+        <Input.TextArea
+          autoSize={{ minRows: 3, maxRows: 5 }}
+          placeholder={
+            isTeacher ? 'Дополнительная информация о клиенте' : 'Необязательная общая заметка'
+          }
         />
       </Form.Item>
-      <Form.Item name="description" label="Описание">
-        <Input.TextArea autoSize={{ minRows: 3, maxRows: 5 }} placeholder="Введите описание" />
-      </Form.Item>
+      {!isTeacher && (
+        <p className={cn(`${BLOCK_NAME}__hint`)}>
+          Только общая информация, без медицинских данных.
+        </p>
+      )}
 
       <div className={cn(`${BLOCK_NAME}__buttons`)}>
         <Form.Item noStyle>

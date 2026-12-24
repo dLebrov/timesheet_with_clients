@@ -28,7 +28,6 @@ export const clientsTableColumns = ({
     title: 'Фамилия',
     dataIndex: 'surname',
     key: 'surname',
-    width: 130,
   },
   {
     title: 'Имя',
@@ -46,7 +45,6 @@ export const clientsTableColumns = ({
     title: 'Группа',
     dataIndex: 'group',
     key: 'group',
-    width: 120,
   },
   {
     title: 'Предметы',
@@ -54,7 +52,6 @@ export const clientsTableColumns = ({
     key: 'client_subjects',
     render: (subjectsData) =>
       subjectsData.map(({ subjects }: TClientSubjects) => subjects.name).join(', '),
-    width: 120,
   },
   {
     title: 'Описание',

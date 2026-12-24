@@ -3,7 +3,7 @@ import { createApi } from '@reduxjs/toolkit/query/react';
 import { baseQuery } from '@/shared/api/baseQuery';
 import { ENDPOINT_URL } from '@/shared/lib';
 
-import { TCreateService, TService } from '../lib/types';
+import { TCreateService, TService, TUpdateService } from '../lib/types';
 
 export const serviceApi = createApi({
   baseQuery,
@@ -22,7 +22,15 @@ export const serviceApi = createApi({
       }),
       invalidatesTags: ['services'],
     }),
-    deleteService: build.mutation<void, number>({
+    updateService: build.mutation<TService, TUpdateService>({
+      query: ({ id, body }) => ({
+        url: `${ENDPOINT_URL}/services/${id}`,
+        method: 'PATCH',
+        body,
+      }),
+      invalidatesTags: ['services'],
+    }),
+    deleteService: build.mutation<TService, number>({
       query: (id) => ({
         url: `${ENDPOINT_URL}/services/${id}`,
         method: 'DELETE',

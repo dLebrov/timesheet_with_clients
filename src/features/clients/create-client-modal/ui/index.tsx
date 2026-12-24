@@ -1,8 +1,10 @@
-import { Form, message, Modal } from 'antd';
+import { Drawer, Form, message } from 'antd';
 import { useMemo } from 'react';
 
 import { clientsApi, useClientSubject } from '@/entities/clients';
 import { subjectApi } from '@/entities/subjects';
+import { Role, useUser } from '@/entities/user';
+import { useDeviceDetect } from '@/shared/hooks';
 
 import { ClientForm, TClientForm } from '../../client-form';
 
@@ -12,9 +14,15 @@ type TCreateClientModal = {
 };
 
 export const CreateClientModal = ({ isModalVisible, onCloseCreateClient }: TCreateClientModal) => {
+  const { isMobile } = useDeviceDetect();
   const [form] = Form.useForm<TClientForm>();
+  const { user } = useUser();
+  const isDoctor = user?.role === Role.Doctor;
   const { createClientSubjectsRequest, isLoading: isLoadingClientSubject } = useClientSubject();
-  const { data: subjects, isLoading: isLoadingSubjects } = subjectApi.useGetSubjectsQuery();
+  const { data: subjects, isLoading: isLoadingSubjects } = subjectApi.useGetSubjectsQuery(
+    undefined,
+    { skip: isDoctor },
+  );
   const [createClient, { isLoading: isLoadingCreateClient }] = clientsApi.useCreateClientMutation();
 
   const isLoading = isLoadingCreateClient || isLoadingClientSubject || isLoadingSubjects;
@@ -36,13 +44,13 @@ export const CreateClientModal = ({ isModalVisible, onCloseCreateClient }: TCrea
   const handleSubmitForm = async (formData: TClientForm) => {
     try {
       const birthDateISO = formData.birthDate ? formData.birthDate.toISOString() : undefined;
-      const { subjects: subjectForm, ...otherData } = formData;
+      const { subjects: subjectForm = [], ...otherData } = formData;
 
       const data = { ...otherData, birthDate: birthDateISO };
 
       const result = await createClient(data).unwrap();
 
-      if (subjectForm.length > 0) {
+      if (!isDoctor) {
         await createClientSubjectsRequest({
           clientId: result?.id,
           subjects: subjectForm,
@@ -50,21 +58,21 @@ export const CreateClientModal = ({ isModalVisible, onCloseCreateClient }: TCrea
       }
 
       handleClose();
-      message.success('Клиент успешно создан');
+      message.success(isDoctor ? 'Пациент успешно создан' : 'Клиент успешно создан');
     } catch (err) {
       console.error('Error creating client:', err);
-      message.error('Не удалось создать клиента');
+      message.error(isDoctor ? 'Не удалось создать пациента' : 'Не удалось создать клиента');
     }
   };
 
   return (
     <>
-      <Modal
+      <Drawer
+        className="ClientEditor"
         open={isModalVisible}
-        title="Создание клиента"
-        onCancel={handleClose}
-        footer={null}
-        centered
+        title={isDoctor ? 'Новый пациент' : 'Новый клиент'}
+        onClose={handleClose}
+        width={isMobile ? '100%' : 760}
       >
         <ClientForm
           form={form}
@@ -73,9 +81,9 @@ export const CreateClientModal = ({ isModalVisible, onCloseCreateClient }: TCrea
           isLoading={isLoading}
           subjectsOptions={options}
           onClose={handleClose}
-          actionLabel="Создать"
+          actionLabel={isDoctor ? 'Добавить пациента' : 'Добавить клиента'}
         />
-      </Modal>
+      </Drawer>
     </>
   );
 };

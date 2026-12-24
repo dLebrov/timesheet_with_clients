@@ -33,6 +33,11 @@
     }
   }
 
+  :global(.ant-card) {
+    border-color: var(--border-color);
+    background: var(--surface-bg);
+  }
+
   &__card-description {
     display: flex;
     justify-content: center;

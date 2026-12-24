@@ -1,15 +1,93 @@
 .ClientForm {
+  :global(.ant-input),
+  :global(.ant-picker),
+  :global(.ant-select-selector) {
+    min-height: 42px;
+  }
+
+  :global(.ant-form-item-label > label) {
+    height: auto;
+    font-weight: 700;
+  }
+
+  &__section {
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border-color);
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 16px;
+    }
+  }
+
+  &__fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+
+    @media (width <= 768px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
   &__buttons {
     display: flex;
     align-items: center;
     justify-content: flex-end;
     gap: 16px;
     box-sizing: border-box;
+    padding-top: 18px;
+    border-top: 1px solid var(--border-color);
+  }
+
+  &__age-note,
+  &__hint {
+    padding: 8px 10px;
+    margin: 0;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    background: var(--surface-hover);
+  }
+
+  &__age-note {
+    display: none;
   }
 
   &__subjects {
     display: flex;
     align-items: center;
     gap: 8px;
+  }
+
+  @media (width <= 768px) {
+    padding-bottom: 76px;
+
+    &__age-field {
+      display: none;
+    }
+
+    &__age-note {
+      display: block;
+    }
+
+    &__buttons {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 20;
+      padding: 12px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+      background: var(--surface-bg);
+
+      > :first-child {
+        display: none;
+      }
+
+      button {
+        width: 100%;
+        min-height: 48px;
+      }
+    }
   }
 }

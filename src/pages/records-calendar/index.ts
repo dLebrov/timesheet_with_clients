@@ -1,1 +1,0 @@
-export { RecordsCalendar } from './ui';

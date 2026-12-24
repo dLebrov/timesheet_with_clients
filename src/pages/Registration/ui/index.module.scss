@@ -1,40 +1,175 @@
 @use '@/shared/styles/media.module.scss' as *;
 
 .Registration {
-  height: 100%;
   width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
+  min-height: var(--app-height);
+  padding: 24px;
+  background: var(--page-bg);
+
+  &__brand-row,
+  &__brand {
+    display: flex;
+    align-items: center;
+  }
+
+  &__brand-row {
+    justify-content: space-between;
+  }
+
+  &__brand {
+    gap: 10px;
+    color: var(--text-primary);
+    background: transparent;
+
+    span {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 10px;
+      color: #fff;
+      font-weight: 800;
+      background: var(--accent-color);
+    }
+  }
+
+  &__login-link,
+  &__mobile-login button {
+    color: var(--accent-color);
+    font-weight: 700;
+    background: transparent;
+  }
 
   &__content {
-    padding: 0 24px;
-    min-width: 575px;
+    width: min(760px, 100%);
+    min-width: 0;
+    padding: 28px;
+    margin: 28px auto;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--surface-bg);
+    box-shadow: 0 14px 44px rgb(0 0 0 / 10%);
 
     @media #{$mini-tablet} {
-      min-width: 374px;
+      padding: 18px;
+    }
+  }
+
+  &__heading {
+    margin-bottom: 18px;
+
+    h1 {
+      margin: 0 0 5px !important;
+      font-size: 26px !important;
+    }
+  }
+
+  &__roles,
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+  }
+
+  &__roles {
+    margin-bottom: 18px;
+  }
+
+  &__role {
+    display: grid;
+    min-height: 74px;
+    gap: 4px;
+    padding: 13px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-primary);
+    text-align: left;
+    background: var(--surface-bg);
+
+    small {
+      color: var(--text-secondary);
     }
 
+    &--selected {
+      border-color: var(--accent-color);
+      background: var(--accent-soft);
+    }
   }
 
-  &__form {
-    max-width: 600px;
-  }
-
-  &__date-picker {
-    width: 100%;
-  }
-  
-  &__number-input {
-    width: 100%;
-  }
-
-  &__number-prefix {
-    width: 70px;
+  &__form :global(.ant-input),
+  &__form :global(.ant-input-affix-wrapper) {
+    min-height: 44px;
   }
 
   &__submit-button {
     width: 100%;
+    min-height: 44px;
+  }
+
+  &__mobile-login,
+  &__mobile-copy,
+  &__mobile-title,
+  &__back {
+    display: none;
+  }
+
+  @media (width <= 768px) {
+    padding: env(safe-area-inset-top, 0) 0 0;
+
+    &__brand-row {
+      display: grid;
+      height: 58px;
+      grid-template-columns: 44px 1fr 44px;
+      align-items: center;
+      padding: 0 10px;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--surface-bg);
+    }
+
+    &__mobile-title,
+    &__mobile-copy,
+    &__back {
+      display: block;
+      text-align: center;
+    }
+
+    &__back {
+      min-height: 44px;
+      color: var(--text-primary);
+      font-size: 28px;
+      background: transparent;
+    }
+
+    &__login-link,
+    &__desktop-copy,
+    &__brand {
+      display: none;
+    }
+
+    &__content {
+      padding: 22px 18px;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    &__grid {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    &__role {
+      min-height: 78px;
+      text-align: center;
+    }
+
+    &__mobile-login {
+      display: block;
+      margin: 14px 0 0;
+      color: var(--text-secondary);
+      text-align: center;
+    }
   }
 }

@@ -15,9 +15,9 @@ const store = configureStore({
       authApi.middleware,
       userApi.middleware,
       clientsApi.middleware,
+      recordsApi.middleware,
       subjectApi.middleware,
       serviceApi.middleware,
-      recordsApi.middleware,
     ),
 });
 

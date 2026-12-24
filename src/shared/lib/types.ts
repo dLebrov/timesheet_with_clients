@@ -5,4 +5,6 @@ export enum EPaths {
   Calendar = 'calendar',
   Clients = 'clients',
   Records = 'records',
+  Services = 'services',
+  Settings = 'settings',
 }

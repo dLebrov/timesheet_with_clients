@@ -1,6 +1,5 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
-import EnvironmentPlugin from 'vite-plugin-environment';
 import { nodePolyfills } from 'vite-plugin-node-polyfills';
 import svgr from 'vite-plugin-svgr';
 
@@ -18,7 +17,6 @@ export default defineConfig({
     }),
     react(),
     svgr(),
-    EnvironmentPlugin('all'),
   ],
   resolve: {
     alias: [{ find: '@', replacement: '/src' }],
@@ -35,7 +33,7 @@ export default defineConfig({
     },
   },
   build: {
-    target: 'ES2022',
+    target: ['es2020', 'safari14'],
     outDir: 'build',
   },
 });

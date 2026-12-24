@@ -1,12 +1,112 @@
 .Login {
-  height: 100%;
+  position: relative;
+  display: grid;
   width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
+  min-height: var(--app-height);
+  place-items: center;
+  padding: 84px 16px 32px;
+  background: var(--page-bg);
+
+  &__brand {
+    position: absolute;
+    top: 24px;
+    left: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-primary);
+    background: transparent;
+
+    span {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 10px;
+      color: #fff;
+      font-weight: 800;
+      background: var(--accent-color);
+    }
+  }
+
+  &__panel {
+    display: grid;
+    width: min(420px, 100%);
+    gap: 18px;
+    padding: 28px;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--surface-bg);
+    box-shadow: 0 14px 44px rgb(0 0 0 / 10%);
+
+    h1 {
+      margin: 0 0 5px !important;
+      font-size: 26px !important;
+    }
+  }
 
   &__form {
-    min-width: 360px;
+    width: 100%;
+
+    :global(.ant-form-item) {
+      margin-bottom: 15px;
+    }
+
+    :global(.ant-input),
+    :global(.ant-input-affix-wrapper) {
+      min-height: 44px;
+    }
+  }
+
+  &__inline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  &__link {
+    padding: 0;
+    color: var(--accent-color);
+    font-weight: 700;
+    background: transparent;
+  }
+
+  &__register {
+    margin: 0;
+    color: var(--text-secondary);
+    text-align: center;
+  }
+
+  &__mobile-copy {
+    display: none;
+  }
+
+  @media (width <= 768px) {
+    align-content: start;
+    padding: env(safe-area-inset-top, 0) 0 28px;
+
+    &__desktop-copy {
+      display: none;
+    }
+
+    &__mobile-copy {
+      display: inline;
+    }
+
+    &__brand {
+      position: static;
+      justify-self: center;
+      margin: 28px 0 10px;
+    }
+
+    &__panel {
+      padding: 22px 18px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
   }
 }

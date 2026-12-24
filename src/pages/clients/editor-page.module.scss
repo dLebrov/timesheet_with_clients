@@ -1,0 +1,109 @@
+.ClientEditorPage {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.ClientEditorPage__mobile-head {
+  display: none;
+}
+
+.ClientEditorPage__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.ClientEditorPage__head h1 {
+  margin: 4px 0;
+  font-size: 26px;
+}
+
+.ClientEditorPage__head p,
+.ClientEditorPage__head small {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.ClientEditorPage__head-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.ClientEditorPage__delete-dialog {
+  display: grid;
+  gap: 14px;
+}
+
+.ClientEditorPage__delete-dialog p {
+  margin: 0;
+}
+
+.ClientEditorPage__delete-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+.ClientEditorPage__card {
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+  border: 1px solid var(--border-color);
+  border-radius: 13px;
+  background: var(--surface-bg);
+}
+
+@media (width <= 768px) {
+  .ClientEditorPage__delete-modal {
+    top: auto;
+    max-width: 100vw;
+    padding: 0;
+    margin: 0;
+  }
+
+  .ClientEditorPage__delete-modal :global(.ant-modal-content) {
+    border-radius: 18px 18px 0 0 !important;
+    padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .ClientEditorPage {
+    max-width: none;
+    padding: 0 16px calc(92px + env(safe-area-inset-bottom));
+  }
+
+  .ClientEditorPage__mobile-head {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    height: 58px;
+    margin: 0 -16px 18px;
+    padding: 0 8px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--surface-bg);
+    text-align: center;
+  }
+
+  .ClientEditorPage__head {
+    display: none;
+  }
+
+  .ClientEditorPage__mobile-delete {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .ClientEditorPage__delete-actions > :global(.ant-btn) {
+    min-height: 48px;
+    flex: 1;
+  }
+
+  .ClientEditorPage__card {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+}
